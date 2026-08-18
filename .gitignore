@@ -4,5 +4,7 @@ dist/
 .env.*
 !.env.example
 npm-debug.log*
+*.log
 coverage/
+build/
 .DS_Store

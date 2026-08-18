@@ -1,0 +1,38 @@
+.knowledge-page { max-width: 1100px; }
+.knowledge-header { max-width: 760px; margin: 0 auto 34px; text-align: center; }
+.knowledge-header h1 { margin: 7px 0; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.06em; }
+.knowledge-search { display: flex; align-items: center; gap: 10px; width: min(100%, 680px); height: 50px; margin: 24px auto 0; padding: 0 15px; background: #fff; border: 1px solid var(--line); border-radius: 9px; box-shadow: 0 8px 20px #17304d0a; }
+.knowledge-search:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px #1769e114; }
+.knowledge-search span { color: #95a1af; font-size: 1.45rem; }
+.knowledge-search input { width: 100%; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: .86rem; }
+.article-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.article-card { display: flex; min-height: 220px; flex-direction: column; padding: 22px; color: inherit; background: #fff; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; transition: transform .15s, box-shadow .15s, border-color .15s; }
+.article-card:hover { border-color: #bfd3ef; box-shadow: 0 12px 28px #17304d12; transform: translateY(-2px); }
+.article-category { width: max-content; padding: 5px 8px; color: var(--blue); background: var(--blue-soft); border-radius: 5px; font-size: .65rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.article-card h2 { margin: 15px 0 8px; color: var(--ink); font-size: 1.02rem; letter-spacing: -.02em; }
+.article-card p { flex: 1; margin: 0; color: #596a7d; font-size: .8rem; line-height: 1.65; }
+.article-card small { margin-top: 18px; color: #9aa6b3; font-size: .68rem; }
+.knowledge-empty { min-height: 300px; }
+.knowledge-article { padding: clamp(24px, 5vw, 45px); background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.knowledge-article h1 { margin: 14px 0 8px; font-size: clamp(1.8rem, 4vw, 2.65rem); letter-spacing: -.055em; line-height: 1.1; }
+.article-meta { margin: 0 0 30px; color: var(--muted); font-size: .76rem; }
+.article-content { padding: 28px 0; color: #46576a; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: .92rem; line-height: 1.85; white-space: pre-line; }
+.article-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
+.article-tags span { padding: 5px 8px; color: #607083; background: #f1f4f8; border-radius: 5px; font-size: .67rem; }
+.article-feedback { display: flex; align-items: center; gap: 15px; margin-top: 28px; }
+.article-feedback > strong { font-size: .8rem; }
+.article-feedback > div { display: flex; gap: 7px; }
+.article-feedback .button { padding: 8px 12px; font-size: .75rem; }
+.article-feedback p { flex-basis: 100%; margin: 0; font-size: .74rem; }
+.feedback-success { color: var(--green); }
+.feedback-error { color: var(--red); }
+.article-next-step { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+.article-next-step p { margin: 0; color: var(--muted); font-size: .8rem; }
+.knowledge-suggestions { padding: 15px 17px; background: #f7faff; border: 1px solid #dbe9fb; border-radius: 8px; }
+.knowledge-suggestions h3 { margin: 0 0 5px; color: var(--ink); font-size: .82rem; }
+.knowledge-suggestions p { margin: 0 0 9px; color: var(--muted); font-size: .73rem; }
+.knowledge-suggestions a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; color: var(--blue); border-top: 1px solid #e3edf9; font-size: .76rem; text-decoration: none; }
+.knowledge-suggestions a span { color: var(--muted); font-size: .67rem; }
+.knowledge-suggestions a:hover strong { text-decoration: underline; }
+@media (max-width: 850px) { .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .article-feedback { align-items: flex-start; flex-wrap: wrap; } .article-feedback p { flex-basis: 100%; } }
+@media (max-width: 600px) { .article-grid { grid-template-columns: 1fr; } .knowledge-header { margin-bottom: 24px; } .article-next-step { align-items: stretch; flex-direction: column; } .article-next-step .button { width: 100%; } }

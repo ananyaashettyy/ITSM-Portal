@@ -228,10 +228,6 @@ npm.cmd audit --omit=dev
 npm.cmd outdated
 ```
 
-## Screenshots
-
-Capture sanitized Login, User Dashboard, Create Ticket, Ticket Details/History, Admin Dashboard, SLA/Notifications, Knowledge Base, Analytics, User Management, Audit Log, and Reports screens under `docs/screenshots/` before publishing a public portfolio. Never include passwords, JWTs, database credentials, or personal information.
-
 ## Future enhancements
 
 These are intentionally not presented as current features:
@@ -242,14 +238,5 @@ These are intentionally not presented as current features:
 - ServiceNow, email, and Microsoft Teams integrations
 - Advanced AIOps correlation and observability
 
-## Resume description
-
-> IT Service Management (ITSM) Portal — Developed a full-stack enterprise-style ITSM platform using React.js, Node.js/Express.js, and MySQL for incident management, role-based access control, configurable ticket workflows, priority-based SLA tracking, automated escalation and notifications, knowledge-base self-service, audit logging, and operational analytics.
-
-## Interview summary
-
-I developed an ITSM Portal to simulate an enterprise service desk. Users create and track incidents, agents manage assigned tickets through a controlled lifecycle, and administrators manage users, assignments, SLAs, notifications, audit logs, and operational reporting. The backend uses Node.js/Express with MySQL, while the frontend uses React. Workflow transitions and SLA handling are enforced on the backend rather than relying only on the UI.
-
-## Security notes
 
 Never commit `.env`, database passwords, JWT secrets, API keys, `node_modules`, logs, or build output. Public registration cannot create privileged roles, protected routes enforce authorization server-side, inactive accounts are rejected, and SQL sort/filter inputs are validated against allowlists.

@@ -12,6 +12,10 @@ A full-stack ITSM service desk built with React, Node.js, Express, and MySQL. It
 - In-app notifications with unread badge
 - Knowledge Base search, article views, feedback, and self-service recommendations
 - Admin/Agent analytics with status, priority, SLA, resolution, and workload charts
+- Server-side ticket search, filters, sorting, pagination, SLA cards, and CSV export
+- Filterable reports with date/status/priority/agent metrics, charts, and CSV export
+- Knowledge Base category, popularity, and helpfulness filters
+- Admin user management and audit log review
 - Responsive React UI
 
 ## Architecture
@@ -72,7 +76,7 @@ Prerequisites: Node.js, npm, and MySQL 8 or newer.
    SOURCE backend/db/schema.sql;
    ```
 
-   The current project can also apply the file using the `mysql2` connection configured in `backend/.env`.
+   For an existing Day 1/12 database, run `node db/migrate.js` from `backend` so the `is_active`, `updated_at`, and audit migrations are applied safely. The script uses the `mysql2` connection configured in `backend/.env`.
 
 4. Install dependencies and start both apps in separate terminals:
 
@@ -109,6 +113,8 @@ PUT  /api/tickets/:id/status
 PUT  /api/tickets/:id/priority
 PUT  /api/tickets/:id/assign
 
+`GET /api/tickets` accepts `search`, `status`, `priority`, `category`, `assignment`, `assigned_to`, `sort` (`newest`, `oldest`, `priority`, `sla`), `page`, and `limit`. Results include `tickets`, pagination metadata, and filtered count cards.
+
 GET  /api/notifications
 GET  /api/notifications/unread-count
 PUT  /api/notifications/:id/read
@@ -119,11 +125,16 @@ POST /api/knowledge/:id/feedback
 POST /api/knowledge                 (AGENT/ADMIN)
 
 GET  /api/analytics/overview         (AGENT/ADMIN)
+GET  /api/reports/tickets            (AGENT/ADMIN)
 GET  /api/users                       (ADMIN)
 GET  /api/users/:id                   (ADMIN)
+PATCH /api/users/:id/role             (ADMIN)
+PATCH /api/users/:id/status           (ADMIN)
+GET  /api/audit                       (ADMIN)
 ```
 
 Analytics accepts `?days=1`, `?days=7`, `?days=30`, or the default all-time view.
+Reports accept `from`, `to` (`YYYY-MM-DD`), `status`, `priority`, and `agent` filters and return chart-ready metrics plus ticket rows for export. Knowledge Base accepts `search`, `category`, and `sort=recent|popular|helpful`.
 
 ## Verification
 

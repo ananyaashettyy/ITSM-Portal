@@ -35,6 +35,7 @@ function TicketDetails() {
   }, [user?.role])
 
   const update = async (kind, value) => {
+    if (kind === 'status' && value === 'CLOSED' && !window.confirm('Close this ticket? This action completes the incident workflow.')) return
     setSaving(kind); setError('')
     try {
       if (kind === 'status') await updateTicketStatus(id, value, workflowComment)

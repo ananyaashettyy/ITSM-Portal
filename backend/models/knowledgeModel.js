@@ -1,16 +1,28 @@
 const db = require('../config/db')
 
 const articleSelect = `
-  SELECT ka.*, u.name AS author_name
+  SELECT ka.*, u.name AS author_name,
+    (ka.helpful_count + ka.not_helpful_count) AS feedback_count,
+    CASE WHEN (ka.helpful_count + ka.not_helpful_count) = 0 THEN 0
+      ELSE ROUND((ka.helpful_count / (ka.helpful_count + ka.not_helpful_count)) * 100, 2) END AS helpful_percent
   FROM knowledge_articles ka
   JOIN users u ON ka.created_by = u.id`
 
-const getArticles = async () => {
-  const [rows] = await db.query(
-    `${articleSelect}
-     WHERE ka.is_published = TRUE
-     ORDER BY ka.created_at DESC, ka.id DESC`,
-  )
+const getArticles = async ({ search = '', category = '', sort = 'recent' } = {}) => {
+  const words = String(search).trim().split(/\s+/).filter(Boolean).slice(0, 8)
+  const conditions = ['ka.is_published = TRUE']
+  const params = []
+  if (category) { conditions.push('ka.category = ?'); params.push(category) }
+  if (words.length) {
+    conditions.push(`(${words.map(() => '(ka.title LIKE ? OR ka.content LIKE ? OR ka.category LIKE ? OR ka.tags LIKE ?)').join(' OR ')})`)
+    words.forEach((word) => { const term = `%${word}%`; params.push(term, term, term, term) })
+  }
+  const orderBy = {
+    recent: 'ka.created_at DESC, ka.id DESC',
+    popular: 'ka.view_count DESC, feedback_count DESC, ka.created_at DESC',
+    helpful: 'helpful_percent DESC, feedback_count DESC, ka.view_count DESC',
+  }[sort] || 'ka.created_at DESC, ka.id DESC'
+  const [rows] = await db.query(`${articleSelect} WHERE ${conditions.join(' AND ')} ORDER BY ${orderBy}`, params)
   return rows
 }
 
@@ -23,22 +35,7 @@ const getArticleById = async (id) => {
   return rows[0]
 }
 
-const searchArticles = async (search) => {
-  const words = String(search).trim().split(/\s+/).filter(Boolean).slice(0, 8)
-  const conditions = words.map(() => '(ka.title LIKE ? OR ka.content LIKE ? OR ka.category LIKE ? OR ka.tags LIKE ?)').join(' OR ')
-  const params = words.flatMap((word) => {
-    const term = `%${word}%`
-    return [term, term, term, term]
-  })
-  const [rows] = await db.query(
-    `${articleSelect}
-     WHERE ka.is_published = TRUE
-       AND (${conditions || '1 = 0'})
-     ORDER BY ka.view_count DESC, ka.created_at DESC`,
-    params,
-  )
-  return rows
-}
+const searchArticles = async (search, options = {}) => getArticles({ ...options, search })
 
 const incrementViews = async (id) => {
   await db.query('UPDATE knowledge_articles SET view_count = view_count + 1 WHERE id = ?', [id])

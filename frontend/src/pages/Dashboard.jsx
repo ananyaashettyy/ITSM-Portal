@@ -14,7 +14,7 @@ function Dashboard() {
   const [error, setError] = useState('')
 
   useEffect(() => {
-    Promise.all([getDashboardStats(), getTickets()]).then(([statsData, ticketData]) => { setStats(statsData); setTickets(ticketData) }).catch((requestError) => setError(requestError.message))
+    Promise.all([getDashboardStats(), getTickets({ limit: 5 })]).then(([statsData, ticketData]) => { setStats(statsData); setTickets(ticketData.tickets || []) }).catch((requestError) => setError(requestError.message))
   }, [])
 
   const cards = role === 'ADMIN' ? [

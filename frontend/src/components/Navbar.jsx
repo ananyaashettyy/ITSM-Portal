@@ -18,9 +18,11 @@ function Navbar() {
         <NavLink to="/dashboard">Overview</NavLink>
         <NavLink to="/tickets">Tickets</NavLink>
         {['ADMIN', 'AGENT'].includes(user?.role) && <NavLink to="/analytics">Analytics</NavLink>}
+        {['ADMIN', 'AGENT'].includes(user?.role) && <NavLink to="/reports">Reports</NavLink>}
         <NavLink to="/knowledge">Knowledge Base</NavLink>
         {['ADMIN', 'AGENT'].includes(user?.role) && <NavLink to="/knowledge/new">Write article</NavLink>}
         {user?.role === 'ADMIN' && <NavLink to="/users">Users</NavLink>}
+        {user?.role === 'ADMIN' && <NavLink to="/audit">Audit</NavLink>}
         <NavLink className="nav-action" to="/tickets/new">New incident <span>+</span></NavLink>
       </nav>
       <div className="account">

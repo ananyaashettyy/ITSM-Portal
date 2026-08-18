@@ -32,10 +32,11 @@ const login = async (req, res, next) => {
     const password = String(req.body.password || '')
     if (!emailPattern.test(email) || !password) return res.status(400).json({ message: 'A valid email and password are required' })
 
-    const [users] = await db.query('SELECT id, name, email, password, role FROM users WHERE email = ?', [email])
+    const [users] = await db.query('SELECT id, name, email, password, role, is_active FROM users WHERE email = ?', [email])
     if (users.length === 0 || !await bcrypt.compare(password, users[0].password)) {
       return res.status(401).json({ message: 'Invalid email or password' })
     }
+    if (!users[0].is_active) return res.status(403).json({ message: 'Your account has been deactivated' })
     if (!process.env.JWT_SECRET) {
       const error = new Error('JWT_SECRET is not configured')
       error.statusCode = 500

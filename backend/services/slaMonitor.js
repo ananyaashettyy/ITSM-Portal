@@ -1,5 +1,6 @@
 const db = require('../config/db')
 const notificationModel = require('../models/notificationModel')
+const auditModel = require('../models/auditModel')
 
 const ONE_HOUR_MS = 60 * 60 * 1000
 
@@ -45,6 +46,7 @@ const runSlaMonitor = async () => {
           message: `Ticket #${ticket.id} has breached its SLA.`,
         })
         if (created) alertsCreated += 1
+        if (created) await auditModel.createAuditLog({ userId: ticket.assigned_to, action: 'SLA_BREACHED', entityType: 'TICKET', entityId: ticket.id, description: `Ticket #${ticket.id} breached its SLA` })
       }
 
       for (const admin of admins) {
@@ -56,6 +58,7 @@ const runSlaMonitor = async () => {
           message: `Ticket #${ticket.id} has breached its SLA and requires attention.`,
         })
         if (created) alertsCreated += 1
+        if (created) await auditModel.createAuditLog({ userId: admin.id, action: 'SLA_ESCALATED', entityType: 'TICKET', entityId: ticket.id, description: `Ticket #${ticket.id} was escalated to Admin after an SLA breach` })
       }
     }
   }

@@ -106,7 +106,7 @@ Prerequisites: Node.js, npm, and MySQL 8 or newer.
    SOURCE backend/db/schema.sql;
    ```
 
-2. Copy `backend/.env.example` to `backend/.env` and set the local MySQL password and a long random JWT secret.
+2. Create `backend/.env` using the variables shown below and set the local MySQL password and a long random JWT secret.
 3. For an existing Day 1–14 database, run the safe migration helper:
 
    ```powershell
@@ -136,7 +136,7 @@ Frontend (`frontend/.env`):
 VITE_API_URL=http://localhost:5000/api
 ```
 
-The committed `.env.example` files contain placeholders only. Real `.env` files, credentials, logs, dependency folders, and build output are ignored by Git.
+All `.env` files, credentials, logs, dependency folders, and build output are ignored by Git. Keep your local environment values on your machine and share configuration through this README or a secure secret manager.
 
 ## Installation and running
 
